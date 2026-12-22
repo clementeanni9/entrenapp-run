@@ -1095,11 +1095,12 @@ function validate(step){
     if(f.ty==='text'&&f.req&&String(v).trim()==='')e[f.k]='Campo obligatorio';
   });
   if(step===3&&a.dist!=='gen'&&a.goal==='improve'&&a.didRace!=='si')e.goal=`Para mejorar tu marca de ${dlab(a)} necesitas tener una. Indícala en el paso anterior o elige otro objetivo.`;
-  if(step===1&&a.dist==='gen'&&a.startDate&&a.startDate<iso(addD(today0(),-60)))e.startDate='La fecha de inicio no puede ser de hace más de dos meses.';
+  const Ls=UI.editing&&S.answers?S.answers.startDate:null;
+  if(step===1&&a.dist==='gen'&&a.startDate&&a.startDate!==Ls&&a.startDate<iso(addD(today0(),-60)))e.startDate='La fecha de inicio no puede ser de hace más de dos meses.';
   if(step===1&&convNow()&&a.raceDate){const st=wStart(convB0()),n=dayDiff(st,mondayOf(parseISO(a.raceDate)))/7+1;if(parseISO(a.raceDate)<=today0())e.raceDate='La carrera tiene que ser en el futuro.';else if(n<3)e.raceDate='Deja al menos 3 semanas desde el '+fmtD(st)+'.';else if(n>26)e.raceDate='Como máximo 26 semanas desde el '+fmtD(st)+'.';}
   else if(step===1&&a.dist!=='gen'&&a.raceDate&&a.startDate){const t=iso(today0());
     if(a.raceDate<=t)e.raceDate='La carrera tiene que ser en el futuro.';
-    else if(a.startDate<iso(addD(today0(),-60)))e.startDate='La fecha de inicio no puede ser de hace más de dos meses.';
+    else if(a.startDate!==Ls&&a.startDate<iso(addD(today0(),-60)))e.startDate='La fecha de inicio no puede ser de hace más de dos meses.';
     else{const n=weeksFor(a);if(a.startDate>=a.raceDate||n<3)e.startDate='Deja al menos 3 semanas entre el inicio y la carrera.';else if(n>26)e.startDate='Como máximo 26 semanas entre el inicio y la carrera. Empieza más tarde.';}}
   if(step===4&&a.prefDays&&a.prefDays.length&&a.runDays&&a.prefDays.length<+a.runDays)e.prefDays=`Has marcado ${a.prefDays.length} día${a.prefDays.length>1?'s':''} y quieres correr ${a.runDays}. Marca al menos ${a.runDays} o déjalo vacío.`;
   return e;
