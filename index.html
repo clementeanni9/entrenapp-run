@@ -330,7 +330,7 @@ const dist=km=>km<1?Math.round(km*1000/10)*10+' m':nf(km,1)+' km';
 /* ========= Almacenamiento ========= */
 const KEY='entrenappRun.v1';
 let MEM=null;
-const KEY2='entrenappRun.v2',APPV='5.6',KPREV='entrenappRun.prev',KAPPV='entrenappRun.appv';
+const KEY2='entrenappRun.v2',APPV='5.6.1',KPREV='entrenappRun.prev',KAPPV='entrenappRun.appv';
 /* Lo que se guarda: respuestas (con historial), registro, cambios de día y borrador. El plan se recalcula. */
 const persisted=()=>({app:'EntrenAppRun',v:2,hist:S.hist,log:S.log,moves:S.moves,draft:S.draft,repeats:S.repeats||[],dismiss:S.dismiss||{},extras:S.extras||{},adj:S.adj||[],rest:S.rest||[],noAdj:S.noAdj||{},lastAdj:S.lastAdj||null,jnt:S.jnt||{},savedAt:S.savedAt||0});
 const EMPTYX=()=>({extras:{},adj:[],rest:[],noAdj:{},lastAdj:null,jnt:{}});
@@ -613,14 +613,12 @@ const SB={
  flexHip:{k:'coreN',v:[
   ['Elevación de rodillas colgado en barra','g','Colgado de la barra, sube las rodillas hacia el pecho redondeando la pelvis, sin balanceo.'],
   ['Elevación de rodilla de pie con mancuerna','m','Sobre una pierna, sube la otra rodilla por encima de la cadera con una mancuerna apoyada en el muslo. Mantén 2 s.','coreR'],
-  ['Marcha de psoas con banda','b','Tumbado con la banda en los pies. Lleva una rodilla al pecho contra la banda mientras la otra pierna se queda estirada. Alterna.','coreR'],
   ['Rodilla arriba en apoyo unipodal','p','De pie sobre una pierna, sube la otra rodilla por encima de la cadera y mantenla 3 s sin inclinar el tronco. Alterna.','coreR']]},
  hamA:{k:'uni',v:[
-  ['Curl femoral en máquina','g','Lleva los talones hacia los glúteos sin despegar la cadera y baja en 3 s.','main'],
   ['Curl femoral con fitball','g','Boca arriba con los talones en la pelota y la cadera arriba. Lleva la pelota hacia los glúteos sin bajar la cadera.','main'],
   ['Curl nórdico','p','De rodillas, con los talones sujetos. Baja lo más lento que puedas con el cuerpo recto y ayúdate con las manos para volver.','nord'],
   ['Curl femoral en TRX','b','Talones en las asas y cadera arriba. Lleva los talones hacia los glúteos sin bajar la cadera.','main'],
-  ['Curl femoral boca abajo con mancuerna','m','Boca abajo con una mancuerna ligera entre los pies. Dobla las rodillas y baja en 3 s.','main']]},
+  ['Curl femoral deslizando con toalla','h','Boca arriba con los talones sobre una toalla en un suelo liso y la cadera arriba. Aleja los talones despacio y vuelve sin bajar la cadera.','main']]},
  pushH:{k:'up',v:[
   ['Press de banca con barra','g','Escápulas juntas y pies firmes en el suelo. Baja la barra al pecho y empuja soltando el aire.'],
   ['Press de banca con mancuernas','g','Codos a 45° del cuerpo. Baja hasta la altura del pecho y empuja juntando las mancuernas arriba.'],
@@ -640,13 +638,15 @@ const SB={
   ['Leñador con mancuerna de alto a bajo','m','Mancuerna junto a un hombro. Llévala en diagonal hasta fuera de la rodilla contraria pivotando el pie de atrás.'],
   ['Leñador con banda de alto a bajo','b','Banda anclada arriba. Tira en diagonal hacia fuera de la rodilla contraria, girando el tronco.'],
   ['Plancha alta con giro de cadera','p','En plancha con brazos estirados, gira la cadera para llevar la rodilla hacia el suelo de un lado y del otro, despacio.']]},
+ /* Brazos integrados en gestos globales: A = tirar y doblar el codo; B = empujar y estirar el codo */
  armA:{k:'arm',v:[
-  ['Curl de bíceps en polea','g','Codos pegados al cuerpo. Sube sin balancear el tronco y baja en 2 s.'],
-  ['Curl martillo con mancuernas','m','Palmas enfrentadas y codos pegados al cuerpo. Sube sin balancear el tronco.'],
-  ['Curl de bíceps con mancuernas','m','Gira la palma hacia arriba mientras subes. Baja despacio.'],
-  ['Rotación interna con banda','b','Codo pegado al cuerpo a 90°, banda anclada a un lado. Lleva la mano hacia el ombligo y vuelve despacio.','armU'],
-  ['Curl de bíceps con banda','b','Pisa la banda con los dos pies. Codos fijos, sube y baja controlado.'],
-  ['Curl con toalla','h','Pisa el centro de una toalla y tira de los extremos doblando los codos contra tu propia resistencia, 5 s cada repetición.']]},
+  ['Zancada atrás con curl de bíceps','m','Una mancuerna en cada mano. Da un paso atrás, baja y, al volver a subir, dobla los codos llevando las mancuernas a los hombros.','ctl'],
+  ['Remo supino en polea baja','g','Palmas hacia arriba y espalda recta. Tira hacia el abdomen doblando los codos y vuelve despacio.','up'],
+  ['Step-up con curl de bíceps','m','Una mancuerna en cada mano y el pie entero sobre el cajón. Sube y, arriba, dobla los codos llevando las mancuernas a los hombros. Baja despacio.','ctl'],
+  ['Remo supino en TRX','b','Palmas hacia arriba y cuerpo recto inclinado atrás. Sube el pecho hacia las asas doblando los codos.','up'],
+  ['Split squat con curl con banda','b','Pisa la banda con el pie de delante. Baja en posición de zancada y, al subir, dobla los codos.','ctl'],
+  ['Zancada atrás con curl de mochila','h','Sujeta la mochila cargada con las dos manos. Da un paso atrás, baja y, al volver a subir, dobla los codos.','ctl'],
+  ['Step-up a una silla con curl de mochila','h','Sujeta la mochila con las dos manos y apoya el pie entero sobre una silla firme. Sube y, arriba, dobla los codos. Baja despacio.','ctl']]},
  calfA:{k:'uni',v:[
   ['Cruce atrás con elevación de talón','p','Da un paso atrás cruzando la pierna por detrás de la de apoyo y, al subir, termina sobre la punta del pie de apoyo durante 1 s.','ctl'],
   ['Caminata de granjero de puntillas','m','Una mancuerna o kettlebell en cada mano. Camina sobre la parte delantera de los pies, con los talones arriba y el tronco alto.','carryT'],
@@ -698,22 +698,22 @@ const SB={
   ['Remo invertido bajo una mesa','h','Tumbado bajo una mesa firme, agarra el borde y sube el pecho con el cuerpo recto.']]},
  shoulderB:{k:'up',v:[
   ['Face pull en polea','g','Polea a la altura de la cara. Tira hacia la frente separando las manos y girando los brazos hacia fuera.'],
-  ['Press de hombro con mancuernas de pie','m','Aprieta los glúteos y empuja las mancuernas sobre la cabeza sin arquear la espalda.'],
-  ['Elevación en Y en banco inclinado','m','Pecho apoyado en un banco inclinado. Sube las mancuernas ligeras en Y con los pulgares hacia arriba.'],
+  ['Remo con codos abiertos con mancuernas','m','Tronco inclinado y espalda neutra. Sube los codos hacia los lados hasta la altura de los hombros juntando las escápulas.'],
   ['Face pull con banda','b','Banda a la altura de la cara. Tira hacia la frente separando las manos y girando los brazos hacia fuera.'],
-  ['Rotación externa con banda','b','Codo pegado al cuerpo a 90°, banda anclada al otro lado. Lleva la mano hacia fuera sin despegar el codo.','upU'],
-  ['Ángeles en la pared','p','Espalda y brazos contra la pared. Desliza los brazos arriba y abajo sin despegarlos.']]},
+  ['Flexión en V invertida','p','Manos y pies en el suelo con la cadera alta. Baja la cabeza hacia el suelo doblando los codos y empuja soltando el aire.'],
+  ['Caminata de manos hasta plancha','p','De pie, baja las manos al suelo y camina con ellas hasta la plancha. Vuelve caminando con las manos y ponte de pie.']]},
  trunkB:{k:'coreR',v:[
   ['Leñador en polea de bajo a alto','g','Polea baja. Lleva las manos desde fuera de la rodilla hasta por encima del hombro contrario, abriendo el pecho.'],
   ['Plancha lateral con remo','m','En plancha lateral sobre el antebrazo, rema con la mancuerna de la mano de arriba sin dejar caer la cadera.'],
   ['Leñador con banda de bajo a alto','b','Banda anclada abajo. Tira en diagonal hacia arriba por encima del hombro contrario.'],
   ['Apertura en cuadrupedia','p','En cuadrupedia, lleva un brazo hacia el techo girando el tronco y siguiendo la mano con la mirada. Vuelve despacio.']]},
  armB:{k:'arm',v:[
-  ['Extensión de tríceps en polea','g','Codos pegados al cuerpo. Estira los brazos hacia abajo y vuelve despacio.'],
-  ['Press francés con mancuernas','m','Tumbado, codos apuntando al techo. Baja las mancuernas junto a la cabeza y estira.'],
-  ['Fondos en banco','p','Manos en el borde de un banco. Baja doblando los codos hasta 90° y sube.'],
-  ['Flexión diamante','p','Manos juntas bajo el pecho formando un rombo y codos pegados al cuerpo. Si cuesta, con rodillas apoyadas.'],
-  ['Extensión de tríceps con banda','b','Banda anclada arriba. Codos fijos junto a la cabeza, estira los brazos hacia abajo.']]},
+  ['Sentadilla con press de mancuernas','m','Mancuernas a la altura de los hombros. Baja en sentadilla y, al subir, empújalas sobre la cabeza hasta estirar los codos.','up'],
+  ['Press a un brazo con barra anclada','g','Un extremo de la barra fijo en el suelo y el otro a la altura del hombro. En posición de zancada, empuja hacia delante y arriba sin girar el tronco.','upU'],
+  ['Flexión diamante','p','Manos juntas bajo el pecho formando un rombo y codos pegados al cuerpo. Si cuesta, con rodillas apoyadas.','up'],
+  ['Press a un brazo en posición de zancada','m','Un pie adelante y otro atrás, mancuerna a la altura del hombro. Empuja sobre la cabeza sin arquear la espalda ni girar el tronco.','upU'],
+  ['Sentadilla con press con banda','b','Pisa la banda y sujétala a la altura de los hombros. Baja en sentadilla y, al subir, empuja sobre la cabeza.','up'],
+  ['Fondos en banco','p','Manos en el borde de un banco. Baja doblando los codos hasta 90° y sube.','up']]},
  sol:{k:'main',v:[
   ['Sentadilla con elevación de talones','p','Al subir de la sentadilla, termina sobre la punta de los pies durante 1 s y baja controlado.'],
   ['Sentadilla goblet con elevación de talones','m','Kettlebell pegada al pecho. Al subir, termina sobre la punta de los pies durante 1 s.'],
@@ -761,24 +761,23 @@ function strS(id,day,k,ph,plyoOK,afterQ,a,sv){
   const types=SDn<=1?['C']:SDn===2?['A','B']:['A','B','C'],ty=types[k%types.length],D=SDAY[ty];
   const mats=strMats(a),TL=[20,30,45,60];let dur=TL.includes(+a.strMin)?+a.strMin:45;if(p==='taper')dur=TL[Math.max(0,TL.indexOf(dur)-1)];
   const T=STIER[dur],seen=new Set(),taper=p==='taper';
-  const it=(pat,sets)=>{const {x,k:kk}=strPick(pat,mats,sv,seen);const r=SREP[kk][pi];return {n:x[0],d:sets?`${sets} x ${r}`:r,c:x[2]};};
+  const it=(pat,sets,g)=>{const {x,k:kk}=strPick(pat,mats,sv,seen);const r=SREP[kk][pi];return {n:x[0],d:sets?`${sets} x ${r}`:r,c:x[2],...(g?{g}:{})};};
   const rep=(L,n)=>{const o=[];for(let i=0;i<n;i++)o.push(L[i%L.length]);return o;};
   const circ=[];
   circ.push({name:'Movilidad',items:rep(D.mov,T.mov).map(q=>it(q,0))});
-  circ.push({name:'Activación',items:rep(D.act,T.act).map(q=>it(q,T.ra))});
-  if(plyoOK)circ.push({name:'Fuerza · Saltos',items:rep([D.ply],dur>=60?2:1).map(q=>it(q,2))});
+  /* Sin circuitos de un solo ejercicio: los saltos cierran la activación y los brazos van dentro de los circuitos de fuerza */
+  circ.push({name:plyoOK?'Activación y saltos':'Activación',items:rep(D.act,T.act).map(q=>it(q,T.ra)).concat(plyoOK?rep([D.ply],dur>=60?2:1).map(q=>it(q,2,'ply')):[])});
   const used=new Set(),c1=D.c1.slice(0,T.c1);c1.forEach(q=>used.add(q));
   const r1=taper?2:p==='dev'?Math.min(T.r1+1,4):T.r1,r2=taper?2:T.r2;
-  const c1i=c1.map(q=>it(q,r1));c1i.push(it(D.ft[0],r1));
+  const c1i=c1.map(q=>it(q,r1));if(T.arm>1)c1i.push(it(D.arm[1],r1,'arm'));c1i.push(it(D.ft[0],r1));
   circ.push({name:'Fuerza · Circuito 1',items:c1i});
   const c2=D.c2.filter(q=>!used.has(q)).slice(0,T.c2),c2i=c2.map(q=>it(q,r2));
-  if(dur===20)c2i.push(it(D.arm[0],r2));
+  const br=it(D.arm[0],r2,'arm');if(!c1i.some(i=>i.n===br.n))c2i.push(br);
   c2i.push(it(D.ft[1],r2));
   circ.push({name:'Fuerza · Circuito 2',items:c2i});
-  if(dur>20)circ.push({name:'Fuerza · Brazos',items:D.arm.slice(0,T.arm).map(q=>it(q,taper?2:dur>=45?3:2))});
   const rest=p==='dev'?'90-120 s':'60-90 s';
   return mk(id,day,'strength',{title:D.t,km:0,min:dur,circ,rpeExp:5,str:ty,warm:'',cool:'',
-    note:`Toca cada ejercicio para ver cómo se hace. Movilidad lenta y sin forzar, soltando el aire en el recorrido. Activación con control y sin descanso entre ejercicios. En la fuerza, haz cada circuito seguido y descansa ${rest} entre vueltas, con carga que te deje 2-3 repeticiones en reserva.`+(afterQ==='q'?' Hoy va después de la sesión de calidad.':afterQ==='r'?' Hoy va después de la sesión de carrera.':'')+(p==='spec'?' Explosivo: sube rápido, baja controlado.':'')});
+    note:`Toca cada ejercicio para ver cómo se hace. Movilidad lenta y sin forzar, soltando el aire en el recorrido. Activación con control y sin descanso entre ejercicios.${plyoOK?' Antes de los saltos, descansa 30 s y hazlos con buena técnica.':''} En la fuerza, haz cada circuito seguido y descansa ${rest} entre vueltas, con carga que te deje 2-3 repeticiones en reserva.`+(afterQ==='q'?' Hoy va después de la sesión de calidad.':afterQ==='r'?' Hoy va después de la sesión de carrera.':'')+(p==='spec'?' Explosivo: sube rápido, baja controlado.':'')});
 }
 
 /* ========= Motor: plan ========= */
