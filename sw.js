@@ -1,6 +1,6 @@
 // EntrenApp Run - service worker
 // Subí este número cada vez que cambies los íconos o el manifest.
-const CACHE = 'entrenapp-run-v18';
+const CACHE = 'entrenapp-run-v19';
 const ASSETS = [
   './',
   './index.html',
